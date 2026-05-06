@@ -55,11 +55,41 @@ render_header('Share · ' . $doc['title'], $staff);
     <div class="banner banner-error"><?= h($error) ?></div>
 <?php endif ?>
 
+
 <?php if ($created_token): ?>
+    <?php
+        $shareUrl = "http://" . $_SERVER['HTTP_HOST'] . "/view.php?token=" . $created_token;
+    ?>
+    <!--Creating Copy Link button-->
     <div class="banner banner-success">
-        Share link ready:
-        <code>http://<?= h($_SERVER['HTTP_HOST']) ?>/view.php?token=<?= h($created_token) ?></code>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <span>Share link ready:</span>
+
+            <code id="share-link"><?= h($shareUrl) ?></code>
+
+            <button class="btn"
+                type="button"
+                onclick="copyShareLink()"
+                style="cursor:pointer;"
+            >
+                Copy Link
+            </button>
+        </div>
     </div>
+
+    <script>
+        function copyShareLink() {
+            const text = document.getElementById('share-link').innerText;
+
+            navigator.clipboard.writeText(text)
+                .then(() => {
+                    alert('Link copied!');
+                })
+                .catch(() => {
+                    alert('Failed to copy link');
+                });
+        }
+    </script>
 <?php endif ?>
 
 <section class="card">
